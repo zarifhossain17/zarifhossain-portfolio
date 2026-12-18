@@ -155,7 +155,7 @@
         box-shadow: var(--shadow);
         display: flex; align-items: flex-end; justify-content: center;
       }
-      .arch img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+      .arch img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
       .hero-stats {
         position: relative; z-index: 3; margin: 44px auto 0; max-width: 880px;
         display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -230,7 +230,7 @@
       @keyframes cardIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
       .work-card.hide { display: none; }
       .work-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--soft); border: none; padding: 0; width: 100%; }
-      .work-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+      .work-thumb img { width: 100%; height: 100%; object-fit: contain; background: #fff; transition: transform 0.5s ease; }
       .work-card:hover .work-thumb img { transform: scale(1.045); }
       .work-meta { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
       .work-meta h3 { margin: 0; font-family: "Clash Display", sans-serif; font-weight: 600; font-size: 1.18rem; color: var(--navy-ink); }
@@ -395,13 +395,13 @@
         </div>
         <div class="hero-stage">
           <div class="arch">
-            <img src="assets/img1.png" alt="Black-and-white portrait of Zarif Hossain" />
+            <img src="assets/portrait.jpg" alt="Portrait of Zarif Hossain in a navy blazer" />
           </div>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>550+</b><span>Projects completed on Fiverr as Zarif Hossain</span></div>
           <div class="stat"><b>4</b><span>Drawing specialties — patent, 2D, 3D CAD, technical</span></div>
-          <div class="stat"><b>12</b><span>Featured drawing sheets in the work section</span></div>
+          <div class="stat"><b>21</b><span>Featured drawing sheets in the work section</span></div>
         </div>
       </div>
     </div>
@@ -458,7 +458,7 @@
       <section class="block" id="work">
         <div class="sec-head reveal">
           <h2>Selected <em>work</em></h2>
-          <p>Twelve drawing sheets — three per specialty. Filter by category and tap any sheet to view it up close.</p>
+          <p>Twenty-one drawing sheets across patent, 2D, 3D CAD and technical work. Filter by category and tap any sheet to view it up close.</p>
         </div>
         <div class="divider"></div>
         <div class="filters" role="group" aria-label="Filter projects by category">
@@ -480,7 +480,7 @@
         <div class="divider"></div>
         <div class="about-grid">
           <div class="arch about-arch reveal">
-            <img src="assets/img2.png" alt="Black-and-white portrait of Zarif Hossain" />
+            <img src="assets/portrait.jpg" alt="Portrait of Zarif Hossain in a navy blazer" />
           </div>
           <div class="about-copy reveal">
             <p>I am <strong>Zarif Hossain</strong>, a patent and technical drawing specialist. I turn rough sketches, photos and prototypes into clean, standards-compliant drawing sheets — the kind patent attorneys file and workshops build from without questions.</p>
@@ -596,18 +596,27 @@
     <script>
       /* ----- Work data ----- */
       var PROJECTS = [
-        { cat: "patent", label: "Patent Drawings", title: "Delivery Drone — FIG. 1", img: "assets/img4.webp", tags: ["Utility figure", "FIG. 1"], alt: "Patent drawing sheet of a delivery drone, FIG. 1, with numbered leader lines" },
-        { cat: "patent", label: "Patent Drawings", title: "Folding Phone Stand — FIG. 1–2", img: "assets/img5.webp", tags: ["Utility figures", "FIG. 1–2"], alt: "Patent drawing sheets of a folding phone stand, FIG. 1 and FIG. 2" },
-        { cat: "patent", label: "Patent Drawings", title: "Filter Bottle — Elevation + Section", img: "assets/img6.webp", tags: ["Elevation", "Section view"], alt: "Patent drawing sheet of a filter bottle, front elevation and cross-section" },
-        { cat: "2d", label: "2D Drawings", title: "Flange Plate", img: "assets/img7.webp", tags: ["Front view", "Section A–A"], alt: "2D engineering drawing of a circular flange plate with blue dimension lines and title block" },
-        { cat: "2d", label: "2D Drawings", title: "Shaft Support", img: "assets/img8.webp", tags: ["Orthographic", "Title block"], alt: "2D engineering drawing of a shaft support block in front, top and side views" },
-        { cat: "2d", label: "2D Drawings", title: "Channel Bracket", img: "assets/img9.webp", tags: ["Orthographic", "Dimensioned"], alt: "2D engineering drawing of an L-shaped channel bracket with blue dimensions" },
-        { cat: "cad", label: "3D CAD", title: "Gear Housing", img: "assets/img10.svg", tags: ["3 views + isometric", "Tolerances"], alt: "SolidWorks-style CAD drawing sheet of a gear housing with front, top and right side views, shaded isometric view, notes, tolerance table and title block by Z. Hossain" },
-        { cat: "cad", label: "3D CAD", title: "Valve Body", img: "assets/img11.svg", tags: ["3 views + isometric", "Tolerances"], alt: "SolidWorks-style CAD drawing sheet of a valve body with front, top and right side views, shaded isometric view, notes, tolerance table and title block by Z. Hossain" },
-        { cat: "cad", label: "3D CAD", title: "Motor Mount", img: "assets/img12.svg", tags: ["3 views + isometric", "Notes"], alt: "SolidWorks-style CAD drawing sheet of a motor mount with front, top and right side views, shaded isometric view, notes and title block by Z. Hossain" },
-        { cat: "technical", label: "Technical Drawings", title: "Support Bracket", img: "assets/img13.svg", tags: ["3 views + isometric", "Title block"], alt: "Technical drawing sheet of a support bracket with front, top and side views, shaded isometric view, blue dimension lines and a title block drawn by Z. Hossain" },
-        { cat: "technical", label: "Technical Drawings", title: "Bearing Housing", img: "assets/img14.svg", tags: ["3 views + isometric", "Title block"], alt: "Technical drawing sheet of a bearing housing with front, top and side views, shaded isometric view, blue dimension lines and a title block drawn by Z. Hossain" },
-        { cat: "technical", label: "Technical Drawings", title: "Stepped Shaft", img: "assets/img15.svg", tags: ["3 views + isometric", "Keyway detail"], alt: "Technical drawing sheet of a stepped shaft with front, top and end views, isometric view, blue dimension lines and a title block drawn by Z. Hossain" }
+        { cat: "patent", label: "Patent Drawings", title: "Coffee Maker — Patent Sheet", img: "assets/patent-coffee-maker.jpg", tags: ["FIG. 1–9", "Exploded view"], alt: "Coffee Maker — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Headphone Case — Patent Sheet", img: "assets/patent-headphone-case.jpg", tags: ["FIG. 1–9", "Section view"], alt: "Headphone Case — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Portable Power Station", img: "assets/patent-portable-power-station.jpg", tags: ["FIG. 1–9", "Exploded view"], alt: "Portable Power Station drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Power Tool — U.S. Patent Drawing", img: "assets/patent-power-tool.jpg", tags: ["FIG. 1–4", "Section view"], alt: "Power Tool — U.S. Patent Drawing drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Collapsible Drone — Patent Sheet", img: "assets/patent-drone.jpg", tags: ["FIG. 1–4", "Reference numerals"], alt: "Collapsible Drone — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Gearbox — U.S. Patent Sheet", img: "assets/patent-gearbox.jpg", tags: ["FIG. 1–3", "Reference numerals"], alt: "Gearbox — U.S. Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Espresso Machine — Patent Sheet", img: "assets/patent-espresso-machine.jpg", tags: ["FIG. 1–9", "Exploded view"], alt: "Espresso Machine — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Air Purifier — Patent Sheet", img: "assets/patent-air-purifier.jpg", tags: ["FIG. 1–9", "Section view"], alt: "Air Purifier — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "patent", label: "Patent Drawings", title: "Coffee Machine — Patent Sheet", img: "assets/patent-coffee-machine.jpg", tags: ["FIG. 1–9", "Exploded view"], alt: "Coffee Machine — Patent Sheet drawing sheet by Zarif Hossain" },
+        { cat: "2d", label: "2D Drawings", title: "Vehicle Line Drawings", img: "assets/2d-vehicles.jpg", tags: ["Line art", "Vector style"], alt: "Vehicle Line Drawings drawing sheet by Zarif Hossain" },
+        { cat: "2d", label: "2D Drawings", title: "Sneaker Line Drawing", img: "assets/2d-sneaker.jpg", tags: ["Line art", "Product outline"], alt: "Sneaker Line Drawing drawing sheet by Zarif Hossain" },
+        { cat: "2d", label: "2D Drawings", title: "Bracket — 2D Drawing", img: "assets/2d-bracket.jpg", tags: ["Front / Top / Side", "Dimensions"], alt: "Bracket — 2D Drawing drawing sheet by Zarif Hossain" },
+        { cat: "cad", label: "3D CAD", title: "Mounting Bracket — SolidWorks", img: "assets/cad-mounting-bracket.jpg", tags: ["SolidWorks", "Section A–A"], alt: "Mounting Bracket — SolidWorks drawing sheet by Zarif Hossain" },
+        { cat: "cad", label: "3D CAD", title: "Mechanical Bracket — 3D Model", img: "assets/cad-mechanical-bracket.jpg", tags: ["SolidWorks", "3D part"], alt: "Mechanical Bracket — 3D Model drawing sheet by Zarif Hossain" },
+        { cat: "cad", label: "3D CAD", title: "Support Bracket — SolidWorks", img: "assets/cad-support-bracket.jpg", tags: ["SolidWorks", "GD&T"], alt: "Support Bracket — SolidWorks drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "Splined Hub with Collar", img: "assets/technical-splined-hub.jpg", tags: ["Tolerances", "Section B–B"], alt: "Splined Hub with Collar drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "Flanged Roller Assembly", img: "assets/technical-flanged-roller.jpg", tags: ["Tolerances", "Detail view"], alt: "Flanged Roller Assembly drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "EDC Tactical Flashlight", img: "assets/technical-flashlight.jpg", tags: ["Exploded view", "Parts list"], alt: "EDC Tactical Flashlight drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "Mop Bucket Assembly", img: "assets/technical-mop-bucket.jpg", tags: ["Assembly", "Parts callouts"], alt: "Mop Bucket Assembly drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "Industrial Gearbox Assembly", img: "assets/technical-gearbox-assembly.jpg", tags: ["Assembly", "Section view"], alt: "Industrial Gearbox Assembly drawing sheet by Zarif Hossain" },
+        { cat: "technical", label: "Technical Drawings", title: "Manual Coffee Grinder", img: "assets/technical-coffee-grinder.jpg", tags: ["Exploded view", "Parts list"], alt: "Manual Coffee Grinder drawing sheet by Zarif Hossain" }
       ];
 
       var grid = document.getElementById("workGrid");
